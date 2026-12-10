@@ -1,8 +1,17 @@
 # Changelog
 
-## [v0.1.33](https://github.com/nunu-ai/nunu-cli/compare/v0.1.32...382535897eef80426c80627aa5b0e3d2285bdf69) (2026-10-26)
+### [v0.1.34](https://github.com/nunu-ai/nunu-cli/compare/v0.1.33...48084c7463728e557a48493dd3efe23253262428) (2026-12-10)
 
-### Features
+#### Fixes
+
+* rmcp update
+([48084c7](https://github.com/nunu-ai/nunu-cli/commit/48084c7463728e557a48493dd3efe23253262428))
+* bump + use aws-lc-rs (for pqc)
+([4f132a8](https://github.com/nunu-ai/nunu-cli/commit/4f132a82b6df800f15a6c0b99ab56a8d8097d7dc))
+
+### [v0.1.33](https://github.com/nunu-ai/nunu-cli/compare/v0.1.32...v0.1.33) (2026-10-26)
+
+#### Features
 
 * readonly mcp flag
 ([3825358](https://github.com/nunu-ai/nunu-cli/commit/382535897eef80426c80627aa5b0e3d2285bdf69))
