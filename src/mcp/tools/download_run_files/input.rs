@@ -250,14 +250,14 @@ mod tests {
         use rmcp::{
             ServerHandler, ServiceExt,
             model::{
-                ClientCapabilities, ClientInfo, Implementation, ServerCapabilities, ServerInfo,
+                ClientCapabilities, ClientConfig, Implementation, ServerCapabilities, ServerConfig,
             },
             service::RequestContext,
         };
         struct Inspector;
         impl ServerHandler for Inspector {
-            fn get_info(&self) -> ServerInfo {
-                ServerInfo::new(ServerCapabilities::builder().enable_tools().build())
+            fn get_info(&self) -> ServerConfig {
+                ServerConfig::new(ServerCapabilities::builder().enable_tools().build())
             }
             fn call_tool(
                 &self,
@@ -276,7 +276,7 @@ mod tests {
         let (client_io, server_io) = tokio::io::duplex(64 * 1024);
         let (server, upstream) = tokio::join!(
             Inspector.serve(tokio::io::split(server_io)),
-            ClientInfo::new(
+            ClientConfig::new(
                 ClientCapabilities::default(),
                 Implementation::new("test", "1")
             )

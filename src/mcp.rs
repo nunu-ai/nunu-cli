@@ -10,9 +10,9 @@ use http::{HeaderName, HeaderValue};
 use rmcp::{
     Peer, RoleClient, ServerHandler, ServiceError, ServiceExt,
     model::{
-        CallToolRequestParams, CallToolResponse, CallToolResult, ClientCapabilities, ClientInfo,
+        CallToolRequestParams, CallToolResponse, CallToolResult, ClientCapabilities, ClientConfig,
         ClientJsonRpcMessage, ContentBlock, Implementation, ListToolsResult,
-        PaginatedRequestParams, ServerCapabilities, ServerInfo, Tool,
+        PaginatedRequestParams, ServerCapabilities, ServerConfig, Tool,
     },
     service::RequestContext,
     transport::{
@@ -308,8 +308,8 @@ async fn termination_signal() -> Result<()> {
 }
 
 impl ServerHandler for ProxyServer {
-    fn get_info(&self) -> ServerInfo {
-        ServerInfo::new(ServerCapabilities::builder().enable_tools().build())
+    fn get_info(&self) -> ServerConfig {
+        ServerConfig::new(ServerCapabilities::builder().enable_tools().build())
             .with_server_info(
                 Implementation::new("nunu-cli", env!("CARGO_PKG_VERSION"))
                     .with_title("nunu MCP proxy"),
@@ -375,7 +375,7 @@ pub async fn serve_stdio(
         client,
         StreamableHttpClientTransportConfig::with_uri(mcp_url.to_string()),
     );
-    let client_info = ClientInfo::new(
+    let client_info = ClientConfig::new(
         ClientCapabilities::default(),
         Implementation::new("nunu-cli", env!("CARGO_PKG_VERSION")),
     );
@@ -458,8 +458,8 @@ mod tests {
     }
 
     impl ServerHandler for EchoServer {
-        fn get_info(&self) -> ServerInfo {
-            ServerInfo::new(ServerCapabilities::builder().enable_tools().build())
+        fn get_info(&self) -> ServerConfig {
+            ServerConfig::new(ServerCapabilities::builder().enable_tools().build())
         }
 
         fn list_tools(
@@ -519,7 +519,7 @@ mod tests {
 
         let (remote_server, upstream) = tokio::join!(
             EchoServer { readonly: false }.serve((upstream_server_read, upstream_server_write)),
-            ClientInfo::new(
+            ClientConfig::new(
                 ClientCapabilities::default(),
                 Implementation::new("proxy-test", "1"),
             )
@@ -552,7 +552,7 @@ mod tests {
         let (proxy_read, proxy_write) = tokio::io::split(proxy_io);
         let (proxy_server, host) = tokio::join!(
             proxy.serve((proxy_read, proxy_write)),
-            ClientInfo::new(
+            ClientConfig::new(
                 ClientCapabilities::default(),
                 Implementation::new("host-test", "1"),
             )
@@ -636,7 +636,7 @@ mod tests {
         let (upstream_client_io, upstream_server_io) = tokio::io::duplex(64 * 1024);
         let (remote_server, upstream) = tokio::join!(
             EchoServer { readonly: true }.serve(tokio::io::split(upstream_server_io)),
-            ClientInfo::new(
+            ClientConfig::new(
                 ClientCapabilities::default(),
                 Implementation::new("proxy-test", "1"),
             )
@@ -666,7 +666,7 @@ mod tests {
         let (host_io, proxy_io) = tokio::io::duplex(64 * 1024);
         let (proxy_server, host) = tokio::join!(
             proxy.serve(tokio::io::split(proxy_io)),
-            ClientInfo::new(
+            ClientConfig::new(
                 ClientCapabilities::default(),
                 Implementation::new("host-test", "1"),
             )

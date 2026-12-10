@@ -511,7 +511,8 @@ mod tests {
         .expect("credentials");
 
         storage.delete().expect("delete credential");
-        assert!(storage.load().expect("load deleted credential").is_none());
+        assert!(!storage.credentials_path().exists());
+        assert!(!storage.metadata_path().exists());
     }
 
     #[test]
