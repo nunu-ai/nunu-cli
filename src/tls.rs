@@ -16,7 +16,7 @@ pub(crate) fn http_client_builder() -> Result<reqwest::ClientBuilder> {
     Ok(reqwest::Client::builder().tls_certs_merge(bundled_roots))
 }
 
-/// Ensure rustls has the Ring cryptography provider selected.
+/// Ensure rustls has the AWS-LC cryptography provider selected.
 ///
 /// Reqwest's `rustls-no-provider` feature keeps provider selection under the
 /// application's control. This function is safe to call more than once and
@@ -26,7 +26,7 @@ pub(crate) fn ensure_crypto_provider() -> Result<()> {
         return Ok(());
     }
 
-    let _ = rustls::crypto::ring::default_provider().install_default();
+    let _ = rustls::crypto::aws_lc_rs::default_provider().install_default();
     if CryptoProvider::get_default().is_none() {
         return Err(Error::ConfigError(
             "Failed to initialize the TLS cryptography provider".to_string(),

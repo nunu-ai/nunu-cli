@@ -115,6 +115,7 @@
 
         windowsArgs = commonArgs // {
           CARGO_BUILD_TARGET = "x86_64-pc-windows-gnu";
+          buildInputs = commonArgs.buildInputs ++ [ windowsPkgs.windows.pthreads ];
         };
 
         windowsCargoArtifacts = windowsCraneLib.buildDepsOnly windowsArgs;
@@ -148,6 +149,8 @@
               inherit cargoArtifacts;
               CARGO_BUILD_TARGET = "x86_64-unknown-linux-musl";
               CARGO_BUILD_RUSTFLAGS = "-C target-feature=+crt-static";
+              CC_x86_64_unknown_linux_musl = "${pkgs.pkgsStatic.stdenv.cc}/bin/${pkgs.pkgsStatic.stdenv.cc.targetPrefix}cc";
+              AR_x86_64_unknown_linux_musl = "${pkgs.pkgsStatic.stdenv.cc}/bin/${pkgs.pkgsStatic.stdenv.cc.targetPrefix}ar";
             }
           )
         );

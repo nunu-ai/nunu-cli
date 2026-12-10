@@ -1,8 +1,8 @@
 use crate::auth::storage::{StoredCredential, StoredOAuthCredential};
 use crate::error::{Error, Result};
+use aws_lc_rs::{digest, rand as aws_rand};
 use base64::{Engine as _, engine::general_purpose::URL_SAFE_NO_PAD};
 use reqwest::redirect::Policy;
-use ring::{digest, rand as ring_rand};
 use serde::{Deserialize, Serialize};
 use std::collections::HashSet;
 use std::time::{Duration, SystemTime, UNIX_EPOCH};
@@ -421,9 +421,9 @@ fn select_scopes(resource_scopes: &[String], server_scopes: &[String]) -> Option
 }
 
 fn random_url_safe(byte_count: usize) -> Result<String> {
-    use ring_rand::SecureRandom as _;
+    use aws_rand::SecureRandom as _;
 
-    let random = ring_rand::SystemRandom::new();
+    let random = aws_rand::SystemRandom::new();
     let mut bytes = vec![0_u8; byte_count];
     random
         .fill(&mut bytes)

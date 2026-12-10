@@ -1,12 +1,14 @@
 [advisories]
-# keyring's Linux backend still requires zbus 5, which depends on these crates.
-# They were merged into zbus 6 and marked unmaintained as standalone crates.
-# Remove these exceptions once keyring's backend supports zbus 6.
-# https://github.com/z-galaxy/zbus/issues/2043
 ignore = [
+  # keyring's Linux backend still requires zbus 5, which depends on these crates.
+  # They were merged into zbus 6 and marked unmaintained as standalone crates.
+  # Remove these exceptions once keyring's backend supports zbus 6.
+  # https://github.com/z-galaxy/zbus/issues/2043
   "RUSTSEC-2026-0370", # zvariant
   "RUSTSEC-2026-0371", # zbus_names
   "RUSTSEC-2026-0372", # zvariant_derive
+  # rmcp and its OAuth dependency require chrono. Remove once both can build without it.
+  "RUSTSEC-2026-0543", # chrono
 ]
 
 [licenses]
